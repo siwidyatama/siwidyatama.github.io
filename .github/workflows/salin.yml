@@ -1,0 +1,24 @@
+name: Salin situs prodi
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['salin/**', '.github/workflows/salin.yml']
+permissions:
+  contents: write
+concurrency: salin
+jobs:
+  salin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests pillow
+      - name: Ambil isi publik
+        run: python salin/ambil.py 2>&1 | tee salin/log.txt; exit ${PIPESTATUS[0]}
+      - name: Simpan ke cabang uji
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Salinan mentah dari si.widyatama.ac.id" && git push -f origin HEAD:salinan-mentah
