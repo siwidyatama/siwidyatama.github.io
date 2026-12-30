@@ -11,6 +11,10 @@ M = "media"
 JEDA = 1.0
 S = requests.Session()
 S.headers["User-Agent"] = "SalinanProdiSI/1.0 (+https://siwidyatama.github.io/; si@widyatama.ac.id)"
+# Kunci pengecualian dari Biro IT, disimpan sebagai rahasia GitHub KUNCI_SALIN (boleh kosong).
+# Hanya dikirim ke situs kampus lewat HTTPS.
+if os.environ.get("KUNCI_SALIN"):
+    S.headers["X-Salin-Prodi-SI"] = os.environ["KUNCI_SALIN"]
 
 
 def ambil(url, coba=3):
