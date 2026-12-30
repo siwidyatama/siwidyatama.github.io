@@ -1,0 +1,2 @@
+status 403 cloudflare challenge https://si.widyatama.ac.id/wp-json/wp/v2/pages?per_page=100&page=1&_fields=id,link,title,content,modified,parent
+Tidak bisa mengambil pages; salinan lama dibiarkan.
